@@ -1,0 +1,32 @@
+﻿@using SalesManagerNetCore.Models
+@{
+    ViewData["Title"] = "Login to LeafAccessories";
+}
+
+<div class="container mt-4">
+    <form class="form-horizontal" method="post" asp-action="PostLogin">
+        <div class="form-group">
+            <label class="col-lg-2 control-label">Tên đăng nhập</label>
+            <div class="col-sm-6">
+                <input type="text" class="form-control" autofocus required name="UserName" value="@ViewBag.uName">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-2 control-label">Mật khẩu</label>
+            <div class="col-sm-6">
+                <input type="password" class="form-control" required name="Password">
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="submit" value="Đăng nhập" class="btn btn-primary ml-3" />
+        </div>
+    </form>
+    @if(ViewBag.Err != null)
+    {
+        var objErr = ViewBag.Err as ActionValue;
+        if(objErr.Status == false)
+        {
+            <p>@objErr.Message</p>
+        }
+    }
+</div>

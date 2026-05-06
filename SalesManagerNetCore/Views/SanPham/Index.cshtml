@@ -1,0 +1,104 @@
+﻿@model IEnumerable<SalesManagerNetCore.ViewModels.DanhMuc.VSanPham>
+@{
+    ViewData["Title"] = "List Product";
+}
+
+<div class="v-content text-center" style="visibility:hidden">
+
+    @if (Model != null)
+    {
+        @foreach (var item in Model)
+        {
+            <div class="hh-box" data-masp="@item.MaSp">
+                @*<img class="hh-image" src="data:image/png;base64,@item.HinhAnh" />*@
+                <img class="hh-image" src="~/img/@item.MaMh/@item.HinhAnh" />
+                <div class="hh-name">@item.TenSp</div>
+                <div class="hh-price">@string.Format("{0:0,0}", item.Gia) vnđ</div>
+            </div>
+        }
+    }
+
+    <div class="container-fluid">
+        <input id="ctrl-id" type="hidden" name="control" value="@ViewBag.ctrl" data-limit="@ViewBag.Limit" />
+        <div class="row justify-content-center">
+            <div class="pagination-circle">
+                <a class="page-act" data-act="prev" href="#">«</a>
+                @for (int i = ViewBag.PageStart; i <= ViewBag.Limit; i++)
+                {
+                    if (i == ViewBag.Page)
+                    {
+                        <a class="pagination-circle-item active" href="#" data-mamh="@ViewBag.mamh" data-page="@i">@i</a>
+                    }
+                    else
+                    {
+                        <a class="pagination-circle-item" href="#" data-mamh="@ViewBag.mamh" data-page="@i">@i</a>
+                    }
+                }
+                <a class="page-act" data-act="next" href="#">»</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            $("div.hh-box").click(function (ev) {
+                ev.preventDefault();
+                window.location.href = "/sanpham/" + $(this).data('masp');
+            });
+            function gUrlPage(p) {
+                let path = "/?p=" + p;
+                let ctrl = $("#ctrl-id").val();
+                if (ctrl && ctrl === "Search") {
+                    path = "/" + ctrl + path;
+                }
+
+                let search_val = $("#search-id").val();
+                if (search_val) {
+                    path += "&f=" + search_val;
+                }
+                return path;
+            }
+            $(".pagination-circle-item").click(function (ev) {
+                ev.preventDefault();
+                let path = gUrlPage($(this).data('page'));
+
+                let mamh = $(this).data('mamh');
+                if (mamh)
+                    path += "&mamh=" + mamh;
+                window.location.href = path;
+            });
+            $('.page-act').click(function (ev) {
+                ev.preventDefault();
+                const act = $(this).data('act');
+                if (act) {
+                    let p = $('.pagination-circle-item.active').text();
+                    if (p)
+                        p = parseInt(p);
+                    let limit = $("#ctrl-id").data('limit');
+                    let path = '';
+                    if (limit)
+                        limit = parseInt(limit);
+                    switch (act) {
+                        case 'prev':
+                            if (p === 1)
+                                return;
+                            path = gUrlPage(p - 1);
+                            break;
+                        case 'next':
+                            if (limit === p)
+                                return;
+                            path = gUrlPage(p + 1);
+                            break;
+                    }
+                    let mamh = $('.pagination-circle-item.active').data('mamh');
+                    if (mamh)
+                        path += "&mamh=" + mamh;
+                    window.location.href = path;
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,29 @@
+﻿@model IEnumerable<SalesManagerNetCore.ViewModels.DanhMuc.VEarring>
+@{
+    ViewData["Title"] = "Check earrings";
+    if (ViewBag.LayoutPath != null)
+        Layout = ViewBag.LayoutPath;
+}
+
+@if (Model != null)
+{
+    @foreach (var item in Model)
+    {
+        <div class="container mt-3">
+            <div class="row">
+                <div class="col-lg-6 mb-5 ftco-animate fadeInUp ftco-animated">
+                    <a href="~/img/@item.MaMh/@item.HinhAnh" class="image-popup prod-img-bg">
+                        <img src="~/img/@item.MaMh/@item.HinhAnh"
+                                class="img-fluid rounded" id="ct-img-main" alt="Colorlib Template">
+                    </a>
+                </div>
+
+                <div class="ct-box-info col-lg-6 product-details pl-md-5 ftco-animate">
+                    <h3 class="text-left">@item.TenSp - @item.Barcode</h3>
+                    <div class="text-left">Giá: @string.Format("{0:0,0}", item.Gia) vnđ</div>
+                    <h4>Mô tả</h4>
+                </div>
+            </div>
+        </div>
+    }
+}

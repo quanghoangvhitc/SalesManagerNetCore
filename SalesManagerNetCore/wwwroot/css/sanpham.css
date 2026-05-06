@@ -1,0 +1,60 @@
+﻿body {
+}
+
+.hh-box{
+    width:300px;
+    height:320px;
+    /* border:1px solid lightgray; */
+    border-radius:7px;
+    text-align:center;
+    position:relative;
+    display:inline-block;
+    margin: 25px 5px 5px 5px;
+}
+.hh-image{
+    width: 225px;
+    height: 225px;
+    margin-top:30px;
+    border:1px solid lightgray;
+    border-radius: 7px;
+}
+.hh-icon-moi{
+    position:absolute;
+    top:0;
+    right:0;
+    width:30%;
+    border-top-right-radius:7px;
+}
+.hh-price{
+    /* position:absolute;
+    left:5px;
+    bottom:5px;
+    color:green; */
+    font-weight:bold;
+    width: 100%;
+}
+.hh-icon-action{
+    width:30px;
+    position:absolute;
+    right:5px;
+    bottom:5px;
+}
+.hh-name{
+    /* position:absolute;
+    top:-20px; */
+    color:chocolate;
+    font-weight:bold;
+    width:100%;
+}
+/*css đổ bóng khi rê chuột vào item*/
+.hh-box:hover{
+    box-shadow:0 0 7px gray;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.hh-box:hover .hh-image {
+    width: 235px;
+    height: 235px;
+    margin-top:20px;
+}

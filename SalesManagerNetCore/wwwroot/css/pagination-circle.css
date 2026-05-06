@@ -1,0 +1,22 @@
+﻿/* thiết lập style cho thẻ a */
+.pagination-circle a {
+    color: black;
+    float: left;
+    margin-left:5px;
+    padding: 12px 20px;
+    text-decoration: none;
+}
+    /* thiết lập style cho class active */
+    .pagination-circle a.active {
+        /*background-color: dodgerblue;*/
+        background-color: darkgoldenrod;
+        color: white;
+        /*Thiết kế hình tròn với CSS*/
+        border-radius: 50%;
+    }
+    /* thêm màu nền khi người dùng hover vào class không active */
+    .pagination-circle a:hover:not(.active) {
+        /*Thiết kế hình tròn với CSS*/
+        border-radius: 50%;
+        background-color: #ddd;
+    }

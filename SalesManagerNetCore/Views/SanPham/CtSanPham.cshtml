@@ -1,0 +1,63 @@
+﻿@model SalesManagerNetCore.ViewModels.DanhMuc.VSanPhamCt
+
+@{
+    ViewData["Title"] = "Sales manager - " + Model.TenSp;
+}
+
+<div class="container mt-3">
+    <div class="row">
+        @if (Model != null)
+        {
+            @if (Model.Color != null)
+            {
+                <div class="col-lg-6 mb-5 ftco-animate fadeInUp ftco-animated">
+                    <a href="~/img/@Model.MaMh/@Model.Color[0].HinhAnh" class="image-popup prod-img-bg">
+                        <img src="~/img/@Model.MaMh/@Model.Color[0].HinhAnh"
+                             class="img-fluid rounded" id="ct-img-main" alt="Colorlib Template">
+                    </a>
+                </div>
+            }
+
+            <div class="ct-box-info col-lg-6 product-details pl-md-5 ftco-animate">
+                <h3 class="text-left">@Model.TenSp</h3>
+                <div class="row ml-0">
+                    Màu: &nbsp;
+                    @foreach (var item in Model.Color)
+                    {
+                        <a class="ct-box-color mr-1 rounded-circle" href="#" data-img="@Model.MaMh/@item.HinhAnh"
+                           style="background-color: @item.ColorCode;width:25px;height:25px;border: 1px solid lightgray;">
+                        </a>
+                    }
+                </div>
+                <div class="row ml-0 mt-2">
+                    Size: &nbsp;
+                    @if (Model.Size != null)
+                    {
+                        @foreach (var item in Model.Size)
+                        {
+                            <div class="ct-box-size mr-1 text-center" href="#"
+                                 style="width:25px;height:25px;border: 1px solid lightgray;">
+                                @item
+                            </div>
+                        }
+                    }
+                </div>
+                @*<div class="text-left">@Model.TenSp</div>*@
+                <br/>
+                <div class="text-left">Giá: @string.Format("{0:0,0}", Model.Gia) vnđ</div>
+                <h4>Mô tả</h4>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            $("a.ct-box-color").click(function (ex) {
+                ex.preventDefault();
+                $("#ct-img-main").attr('src', "/img/" + $(this).data('img'));
+            });
+        });
+    </script>
+}
